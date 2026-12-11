@@ -2,10 +2,11 @@
 nixPkgs = ["python312"]
 
 [phases.install]
-cmds = ["python -m venv .venv", ".venv/bin/pip install -U pip", ".venv/bin/pip install -r requirements.txt"]
-
-[phases.build]
-cmds = ["echo build-skip"]
+cmds = [
+  "python -m venv .venv",
+  ".venv/bin/pip install -U pip",
+  ".venv/bin/pip install -r requirements.txt"
+]
 
 [start]
 cmd = "sh start.sh"
