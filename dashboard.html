@@ -1,371 +1,225 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="night" data-color="amber">
+<html lang="en" data-theme="night">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Zoom Command Center</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#0b0a09;--bg2:#14110e;--surface:#1c1917;
-  --surface2:#211c18;--input:#100e0c;
-  --border:rgba(245,158,11,.16);
-  --text:#f8f4ee;--muted:#b8a894;
-  --primary:#f59e0b;--secondary:#ea580c;
-  --success:#34d399;--danger:#fb7185;
-  --warning:#fbbf24;--glow:rgba(245,158,11,.16);
-  --shadow:0 20px 55px rgba(0,0,0,.3);
+  --bg:#0b0a09; --bg2:#14110e; --surface:rgba(28,25,23,.92);
+  --surface2:#1c1917; --input:#0f0d0c; --border:rgba(245,158,11,.16);
+  --text:#f8f4ee; --muted:#b8a894;
+  --primary:#f59e0b; --primary2:#ea580c; --success:#34d399; --danger:#fb7185;
+  --warning:#fbbf24; --shadow:0 24px 60px rgba(0,0,0,.45);
+  --radius:18px;
 }
-html[data-color="blue"]{--primary:#38bdf8;--secondary:#2563eb;--border:rgba(56,189,248,.2);--glow:rgba(56,189,248,.16)}
-html[data-color="purple"]{--primary:#c084fc;--secondary:#7c3aed;--border:rgba(192,132,252,.2);--glow:rgba(192,132,252,.16)}
-html[data-color="emerald"]{--primary:#34d399;--secondary:#059669;--border:rgba(52,211,153,.2);--glow:rgba(52,211,153,.16)}
-html[data-color="red"]{--primary:#fb7185;--secondary:#dc2626;--border:rgba(251,113,133,.2);--glow:rgba(251,113,133,.16)}
-html[data-color="cyan"]{--primary:#22d3ee;--secondary:#0891b2;--border:rgba(34,211,238,.2);--glow:rgba(34,211,238,.16)}
-html[data-color="pink"]{--primary:#f472b6;--secondary:#db2777;--border:rgba(244,114,182,.2);--glow:rgba(244,114,182,.16)}
-html[data-theme="day"]{--bg:#f4efe6;--bg2:#fffaf3;--surface:#fffdf9;--surface2:#fff;--input:#fff7ed;--text:#1c140c;--muted:#76634f;--shadow:0 15px 40px rgba(90,50,10,.1)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;padding:18px;color:var(--text);font-family:Sora,sans-serif;background:radial-gradient(850px 400px at 0% 0%,var(--glow),transparent 65%),linear-gradient(155deg,var(--bg),var(--bg2))}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.container{max-width:1450px;margin:auto}
-.header{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:15px 18px;border:1px solid var(--border);border-radius:20px;background:var(--surface);margin-bottom:17px;box-shadow:var(--shadow)}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:23px;font-weight:800;color:#111;background:linear-gradient(135deg,var(--primary),var(--secondary))}
-.brand h1{font-size:17px;font-weight:800}
-.subtitle{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:4px}
-.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.status{padding:9px 12px;border-radius:30px;border:1px solid var(--border);font-size:11px;color:var(--success);background:var(--input)}
-.icon-btn{width:39px;height:39px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text);font-size:17px;display:grid;place-items:center}
-.btn{border:1px solid var(--border);border-radius:11px;padding:10px 14px;background:var(--input);color:var(--text);font-size:12px;font-weight:700}
-.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#111;border:0}
-.btn-sm{padding:7px 10px;font-size:11px}
-.btn-danger{background:var(--danger);color:#fff;border:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:17px}
-.stat,.card{background:var(--surface);border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow)}
-.stat{padding:17px;position:relative;overflow:hidden}
-.stat-label{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase}
-.stat-value{font-size:27px;font-weight:800;margin:9px 0 4px;font-family:"IBM Plex Mono",monospace}
-.stat-sub{font-size:10px;color:var(--muted)}
-.main-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:15px}
-.card{padding:17px;margin-bottom:15px}
-.section-title{font-size:12px;text-transform:uppercase;letter-spacing:.7px;font-weight:800;margin-bottom:15px;display:flex;align-items:center;justify-content:space-between}
-.progress-bg{height:10px;background:var(--input);border-radius:20px;overflow:hidden;border:1px solid var(--border)}
-.progress-fill{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .4s}
-.progress-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:7px}
-.info-line{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:12px}
-.info-line:last-child{border:0}
-.muted{color:var(--muted)}
-.badge{padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(52,211,153,.12);color:var(--success)}
-.badge-warning{background:rgba(251,191,36,.12);color:var(--warning)}
-table{width:100%;border-collapse:collapse;font-size:11px}
-th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;padding:11px 9px;border-bottom:1px solid var(--border)}
-td{padding:12px 9px;border-bottom:1px solid var(--border)}
-.search{width:100%;padding:11px 12px;background:var(--input);border:1px solid var(--border);border-radius:11px;color:var(--text);margin-bottom:12px;font-size:12px}
-.log-panel{background:var(--input);border:1px solid var(--border);border-radius:12px;padding:13px;max-height:270px;overflow:auto;font:11px/1.8 "IBM Plex Mono",monospace;color:var(--muted)}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-.overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.72);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}
-.modal{width:100%;max-width:540px;max-height:85vh;overflow:auto;padding:22px;border:1px solid var(--border);border-radius:20px;background:var(--surface2);box-shadow:0 25px 80px rgba(0,0,0,.5)}
-.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.modal-head h2{font-size:16px}
-.close{border:0;background:var(--input);color:var(--text);border-radius:9px;width:33px;height:33px;font-size:18px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:7px;text-transform:uppercase}
-.field input{width:100%;padding:12px;background:var(--input);border:1px solid var(--border);border-radius:11px;color:var(--text)}
-.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.theme-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.theme-option{background:var(--input);border:1px solid var(--border);border-radius:12px;padding:12px 6px;text-align:center;color:var(--text);font-size:10px;font-weight:700}
-.theme-option.active{border:2px solid var(--primary)}
-.swatch{width:26px;height:26px;border-radius:50%;margin:0 auto 7px}
-.space-list{margin-top:13px;max-height:280px;overflow:auto}
-.space-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 8px;border-bottom:1px solid var(--border);font-size:12px}
-.toggle{position:relative;width:46px;height:24px;flex-shrink:0}
-.toggle input{opacity:0;width:0;height:0}
-.toggle .slider{position:absolute;inset:0;background:#333;border-radius:24px;cursor:pointer;transition:.25s}
-.toggle .slider:before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.25s}
-.toggle input:checked+.slider{background:var(--success)}
-.toggle input:checked+.slider:before{transform:translateX(22px)}
-.bulk-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);margin-bottom:8px}
-.kill-btn{background:var(--danger);border:0;color:#fff;border-radius:6px;padding:4px 8px;font-size:12px;cursor:pointer}
-@media(max-width:900px){.main-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Sora',sans-serif; background:var(--bg); color:var(--text);
+  min-height:100vh; padding:20px;
+}
+.header {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:24px; flex-wrap:wrap; gap:12px;
+}
+.header h1 { font-size:28px; font-weight:800; background:linear-gradient(90deg,#f59e0b,#ea580c); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+@media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+.card {
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px; box-shadow:var(--shadow);
+}
+.card h3 { margin-bottom:14px; font-size:18px; color:var(--primary); }
+label { display:block; margin:10px 0 4px; font-size:13px; color:var(--muted); }
+input, select, textarea {
+  width:100%; padding:10px 12px; background:var(--input); border:1px solid var(--border);
+  border-radius:10px; color:var(--text); font-family:inherit; font-size:14px;
+}
+textarea { min-height:80px; resize:vertical; }
+.btn {
+  padding:10px 18px; border:none; border-radius:10px; font-weight:600; cursor:pointer;
+  background:linear-gradient(90deg,#f59e0b,#ea580c); color:#000; margin:6px 6px 0 0;
+}
+.btn:hover { opacity:.9; }
+.btn-danger { background:linear-gradient(90deg,#fb7185,#be123c); color:#fff; }
+.btn-sm { padding:6px 12px; font-size:13px; }
+#logs, #flyOut {
+  background:#0f0d0c; padding:12px; border-radius:10px; max-height:300px; overflow:auto;
+  font-family:'IBM Plex Mono',monospace; font-size:12px; white-space:pre-wrap; color:#d4cfc7;
+}
+.status-bar { display:flex; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
+.status-item { background:var(--surface2); padding:8px 14px; border-radius:10px; font-size:13px; }
 </style>
 </head>
 <body>
-<div class="container">
-<header class="header">
- <div class="brand"><div class="logo">⚡</div><div><h1>Zoom Command Center</h1><div class="subtitle">OPERATIONS • CAPACITY • LIVE MONITORING</div></div></div>
- <div class="header-right">
-  <span class="status" id="connection">● Connecting...</span>
-  <button class="icon-btn" onclick="openTheme()" title="Themes">🎨</button>
-  <button class="icon-btn" onclick="toggleDayNight()" title="Day/Night">◐</button>
-  <button class="icon-btn" onclick="openHF()" title="HF Spaces">🔑</button>
-  <button class="btn btn-sm" onclick="refresh()">↻</button>
- </div>
-</header>
-<section class="stats">
- <div class="stat"><div class="stat-label">Active Capacity</div><div class="stat-value" id="activeCapacity">0</div><div class="stat-sub">Allocated</div></div>
- <div class="stat"><div class="stat-label">Total Capacity</div><div class="stat-value" id="totalCapacity">0</div><div class="stat-sub">Infrastructure</div></div>
- <div class="stat"><div class="stat-label">Workers Online</div><div class="stat-value" id="workers">0</div><div class="stat-sub">Connected</div></div>
- <div class="stat"><div class="stat-label">Meetings</div><div class="stat-value" id="meetingCount">0</div><div class="stat-sub">Active</div></div>
-</section>
-<div class="main-grid">
- <div>
-  <section class="card">
-   <div class="section-title">🚀 Launch Meeting</div>
-   <div class="field"><label>Meeting ID</label><input id="meetingId" placeholder="98695209590"></div>
-   <div class="field"><label>Passcode</label><input id="passcode" placeholder="blank if none"></div>
-   <div class="field"><label>Bots</label><input type="number" id="botCount" value="10" min="1"></div>
-   <div class="field">
+
+<div class="header">
+  <h1>Zoom Command Center</h1>
+  <div id="statusBar" class="status-bar"></div>
+</div>
+
+<div class="grid">
+  <!-- Launch Bots -->
+  <div class="card">
+    <h3>Launch Bots</h3>
+    <label>Meeting ID</label>
+    <input id="meetingId" placeholder="5415403058">
+    <label>Passcode</label>
+    <input id="passcode" placeholder="optional">
+    <label>Number of Bots</label>
+    <input id="botCount" type="number" value="5" min="1" max="100">
+    <label>Duration (minutes)</label>
+    <input id="duration" type="number" value="60">
     <label>Name Type</label>
-    <select id="nameType" onchange="toggleCustom()" style="width:100%;padding:10px;background:var(--input);border:1px solid var(--border);border-radius:10px;color:var(--text)">
-     <option value="indian">Indian (Aarav Sharma)</option>
-     <option value="generation">New generation</option>
-     <option value="english">English</option>
-     <option value="custom">Custom</option>
+    <select id="nameType">
+      <option value="indian">Indian (Aarav Sharma)</option>
+      <option value="english">English</option>
+      <option value="generation">Generation</option>
+      <option value="custom">Custom</option>
     </select>
-   </div>
-   <div id="customBox" class="field" style="display:none;">
     <label>Custom Names (one per line)</label>
-    <textarea id="customNames" rows="4" style="width:100%;padding:10px;background:var(--input);border:1px solid var(--border);border-radius:10px;color:var(--text)"></textarea>
-   </div>
-   <div class="field"><label>Duration (min)</label><input type="number" id="duration" value="60" min="1"></div>
-   <div class="field">
+    <textarea id="customNames" placeholder="Rahul Kumar&#10;Priya Singh"></textarea>
     <label>Join Mode</label>
-    <select id="joinMode" style="width:100%;padding:10px;background:var(--input);border:1px solid var(--border);border-radius:10px;color:var(--text)">
-     <option value="together">Together</option>
-     <option value="individual">Individual</option>
+    <select id="joinMode">
+      <option value="together">Together</option>
+      <option value="individual">Individual</option>
     </select>
-   </div>
-   <div class="modal-actions">
-    <button class="btn btn-primary" onclick="startMeeting()">▶ Start</button>
-    <button class="btn btn-danger" onclick="killAll()">Kill All</button>
-   </div>
-   <div id="launchMsg" class="muted" style="font-size:11px;margin-top:8px">Ready</div>
-  </section>
-  <section class="card">
-   <div class="section-title">🖥 Infrastructure <span style="color:var(--primary)">LIVE</span></div>
-   <div class="progress-meta"><span>Utilization</span><strong id="capacityPercent">0%</strong></div>
-   <div class="progress-bg"><div class="progress-fill" id="capacityBar"></div></div>
-   <div style="margin-top:15px">
-    <div class="info-line"><span class="muted">Connection</span><span class="badge" id="connectionState">Checking</span></div>
-    <div class="info-line"><span class="muted">Workers</span><strong id="workerState">Standby</strong></div>
-    <div class="info-line"><span class="muted">Mode</span><strong id="systemMode">Ready</strong></div>
-    <div class="info-line"><span class="muted">Pause</span><strong id="pauseState">Unknown</strong></div>
-    <div class="info-line"><span class="muted">Last refresh</span><strong id="lastRefresh">--</strong></div>
-   </div>
-  </section>
-  <section class="card">
-   <div class="section-title">📊 Session</div>
-   <div class="info-line"><span class="muted">Status</span><span id="loginStatus" class="badge badge-warning">Checking</span></div>
-   <div class="info-line"><span class="muted">Message</span><strong id="sessionMessage">Waiting...</strong></div>
-   <div class="info-line"><span class="muted">Apply</span><strong id="applyPercent">0%</strong></div>
-   <div class="progress-bg"><div class="progress-fill" id="applyBar"></div></div>
-   <div class="muted" id="applyDetail" style="font-size:10px;margin-top:10px">Waiting...</div>
-  </section>
-  <section class="card">
-   <div class="section-title">💾 Backup</div>
-   <div class="field"><label>Backup JSON</label><input type="file" id="backupFile" accept=".json"></div>
-   <div class="field"><label>Or paste</label><textarea id="backupText" rows="3" style="width:100%;padding:12px;background:var(--input);border:1px solid var(--border);border-radius:11px;color:var(--text)"></textarea></div>
-   <div class="modal-actions">
-    <button class="btn btn-primary" onclick="saveBackup()">Save Backup</button>
-    <button class="btn" onclick="loadBackup()">Restore</button>
-   </div>
-   <div id="backupStatus" class="muted" style="font-size:11px">Ready</div>
-  </section>
- </div>
- <div>
-  <section class="card">
-   <div class="section-title">🟢 Meetings <span id="meetingCountLabel">0</span></div>
-   <input class="search" id="meetingSearch" placeholder="Search..." oninput="renderMeetings()">
-   <table><thead><tr><th>#</th><th>Meeting</th><th>Progress</th><th>Status</th><th></th></tr></thead><tbody id="meetingRows"><tr><td colspan="5" class="empty">Waiting...</td></tr></tbody></table>
-  </section>
-  <section class="card">
-   <div class="section-title">📅 Scheduled</div>
-   <table><thead><tr><th>Meeting</th><th>Bots</th><th>When</th></tr></thead><tbody id="scheduleRows"><tr><td colspan="3" class="empty">None</td></tr></tbody></table>
-  </section>
-  <section class="card">
-   <div class="section-title">📜 Logs <button class="btn btn-sm" onclick="refreshLogs()">Refresh</button></div>
-   <div class="log-panel" id="logPanel">Waiting...</div>
-  </section>
- </div>
-</div>
-</div>
+    <button class="btn" onclick="startBots()">Start Bots</button>
+    <button class="btn btn-danger" onclick="terminate()">Terminate Meeting</button>
+  </div>
 
-<div class="overlay" id="themeModal" onclick="outsideClose(event,'themeModal')">
- <div class="modal" style="max-width:390px">
-  <div class="modal-head"><h2>🎨 Theme</h2><button class="close" onclick="closeModal('themeModal')">×</button></div>
-  <div class="theme-list" id="themeOptions"></div>
- </div>
-</div>
+  <!-- Session -->
+  <div class="card">
+    <h3>Session JSON</h3>
+    <label>Paste storage_state JSON</label>
+    <textarea id="sessionJson" style="min-height:180px" placeholder='{"cookies":[...]}'></textarea>
+    <button class="btn" onclick="uploadSession()">Upload & Lock Session</button>
+    <div id="sessionStatus" style="margin-top:10px;font-size:13px;color:var(--success)"></div>
+  </div>
 
-<div class="overlay" id="hfModal" onclick="outsideClose(event,'hfModal')">
- <div class="modal">
-  <div class="modal-head"><h2>🔑 HF Spaces</h2><button class="close" onclick="closeModal('hfModal')">×</button></div>
-  <div class="field"><label>HF Access Token</label><input type="password" id="hfToken" placeholder="hf_xxxxxxxx"></div>
-  <div class="modal-actions">
-   <button class="btn btn-primary" onclick="fetchSpaces()">↻ Fetch</button>
-   <button class="btn" onclick="pushToAll()">📤 Push Worker</button>
-   <button class="btn" onclick="makePrivate()">🔒 Make Private</button>
+  <!-- Fly.io Machines -->
+  <div class="card">
+    <h3>Fly.io Machines (First 100)</h3>
+    <div id="flyStatus" style="margin:8px 0;font-weight:600">Click Refresh</div>
+    <div>
+      <button class="btn btn-sm" onclick="fly('machines')">Refresh First 100</button>
+      <button class="btn btn-sm btn-danger" onclick="fly('stop-first-100')">Stop First 100</button>
+      <button class="btn btn-sm" onclick="fly('start-first-100')">Start First 100</button>
+    </div>
+    <pre id="flyOut" style="margin-top:12px">No data yet</pre>
   </div>
-  <div class="field">
-   <label>Hardware (new spaces)</label>
-   <select id="hfHardware" style="width:100%;padding:10px;background:var(--input);border:1px solid var(--border);border-radius:10px;color:var(--text)">
-    <option value="cpu-basic">CPU basic (Free)</option>
-    <option value="cpu-upgrade">CPU upgrade ($0.03/hr)</option>
-    <option value="zero-a10g">ZeroGPU (Free)</option>
-   </select>
+
+  <!-- Logs -->
+  <div class="card">
+    <h3>Live Logs</h3>
+    <button class="btn btn-sm" onclick="refreshLogs()">Refresh</button>
+    <button class="btn btn-sm btn-danger" onclick="clearLogs()">Clear</button>
+    <div id="logs" style="margin-top:10px">Loading...</div>
   </div>
-  <div class="bulk-row">
-   <span>Enable / Disable All</span>
-   <label class="toggle"><input type="checkbox" id="hfAllToggle" onchange="hfBulk(this.checked)"><span class="slider"></span></label>
-  </div>
-  <div class="info-line"><span class="muted">Spaces</span><strong id="hfCount">0</strong></div>
-  <div class="space-list" id="hfSpaceList"><div class="empty">Token daalo → Fetch</div></div>
-  <div class="muted" id="hfStatus" style="font-size:11px;margin-top:12px">Ready</div>
- </div>
 </div>
 
 <script>
-const API=location.origin;
-const $=id=>document.getElementById(id);
-const themes=[{id:'amber',name:'Amber',color:'#f59e0b',second:'#ea580c'},{id:'blue',name:'Blue',color:'#38bdf8',second:'#2563eb'},{id:'purple',name:'Purple',color:'#c084fc',second:'#7c3aed'},{id:'emerald',name:'Emerald',color:'#34d399',second:'#059669'},{id:'red',name:'Red',color:'#fb7185',second:'#dc2626'},{id:'cyan',name:'Cyan',color:'#22d3ee',second:'#0891b2'},{id:'pink',name:'Pink',color:'#f472b6',second:'#db2777'}];
-let allMeetings={}, hfSpaces=[];
-function applyPreferences(){document.documentElement.dataset.color=localStorage.getItem('zcc-color')||'amber';document.documentElement.dataset.theme=localStorage.getItem('zcc-theme')||'night'}
-applyPreferences();
-function openTheme(){renderThemes();$('themeModal').style.display='flex'}
-function renderThemes(){const s=document.documentElement.dataset.color;$('themeOptions').innerHTML=themes.map(t=>`<button class="theme-option ${s===t.id?'active':''}" onclick="selectTheme('${t.id}')"><div class="swatch" style="background:linear-gradient(135deg,${t.color},${t.second})"></div>${t.name}</button>`).join('')}
-function selectTheme(c){document.documentElement.dataset.color=c;localStorage.setItem('zcc-color',c);renderThemes()}
-function toggleDayNight(){const n=document.documentElement.dataset.theme==='night'?'day':'night';document.documentElement.dataset.theme=n;localStorage.setItem('zcc-theme',n)}
-function openHF(){
-  const saved = localStorage.getItem('hf-token') || '';
-  if(saved) $('hfToken').value = saved;
-  const lastState = localStorage.getItem('hf-all-on') === '1';
-  $('hfAllToggle').checked = lastState;
-  $('hfModal').style.display='flex';
-  if(saved && !hfSpaces.length) fetchSpaces();
+const API = '';
+
+async function refresh() {
+  try {
+    const r = await fetch(API + '/status');
+    const d = await r.json();
+    document.getElementById('statusBar').innerHTML = `
+      <div class="status-item">Workers: <b>${d.workers}</b></div>
+      <div class="status-item">Tasks: <b>${d.tasks}</b></div>
+      <div class="status-item">Session: <b>${d.session ? 'Yes' : 'No'}</b></div>
+    `;
+  } catch(e) {}
 }
-function saveToken(){
-  const t = $('hfToken').value.trim();
-  if(t) localStorage.setItem('hf-token', t);
+
+async function refreshLogs() {
+  try {
+    const r = await fetch(API + '/api/logs?limit=120');
+    const d = await r.json();
+    document.getElementById('logs').textContent = (d.logs || []).join('\n');
+  } catch(e) {
+    document.getElementById('logs').textContent = 'Logs error';
+  }
 }
-function closeModal(id){$(id).style.display='none'}
-function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
-function notify(m,ok=true){$('backupStatus').textContent=m;$('backupStatus').style.color=ok?'var(--success)':'var(--danger)'}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]))}
-function renderMeetings(){
-  const q=$('meetingSearch').value.trim().toLowerCase();
-  const e=Object.entries(allMeetings).filter(([id])=>id.toLowerCase().includes(q));
-  $('meetingRows').innerHTML=e.length?e.map(([id,m],i)=>`<tr>
-    <td>${i+1}</td>
-    <td>${escapeHTML(id)}</td>
-    <td>${m.completed_bots||0}/${m.total_bots||0}</td>
-    <td><span class="badge">${escapeHTML(m.status||'Running')}</span></td>
-    <td><button class="kill-btn" onclick="killMeeting('${escapeHTML(id)}')">✕</button></td>
-  </tr>`).join(''):'<tr><td colspan="5" class="empty">None</td></tr>';
+
+function clearLogs() {
+  document.getElementById('logs').textContent = '';
 }
-function renderSchedules(d){const e=Object.entries(d||{});$('scheduleRows').innerHTML=e.length?e.map(([id,x])=>`<tr><td>${escapeHTML(x.meeting_code||'')}</td><td>${x.bot_count||0}</td><td>${x.schedule_at?new Date(x.schedule_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'--'}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">None</td></tr>'}
-function toggleCustom(){
-  $('customBox').style.display = $('nameType').value === 'custom' ? 'block' : 'none';
-}
-async function startMeeting(){
-  const meeting = $('meetingId').value.trim().replace(/\s/g,'');
-  if(!meeting){$('launchMsg').textContent='Meeting ID daalo';return}
+
+async function startBots() {
   const body = {
-    meeting_code: meeting,
-    passcode: $('passcode').value.trim(),
-    bot_count: parseInt($('botCount').value)||10,
-    duration_minutes: parseInt($('duration').value)||60,
-    name_type: $('nameType').value,
-    join_mode: $('joinMode').value,
-    custom_names: $('nameType').value==='custom' ? $('customNames').value.split('\n').map(s=>s.trim()).filter(Boolean) : []
+    meeting_id: document.getElementById('meetingId').value.trim(),
+    passcode: document.getElementById('passcode').value.trim(),
+    bot_count: parseInt(document.getElementById('botCount').value) || 5,
+    duration: parseInt(document.getElementById('duration').value) || 60,
+    name_type: document.getElementById('nameType').value,
+    join_mode: document.getElementById('joinMode').value,
+    custom_names: document.getElementById('customNames').value.split('\n').map(s => s.trim()).filter(Boolean)
   };
-  $('launchMsg').textContent='Starting...';
-  try{
-    const r = await fetch(API+'/api/start-bots',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if (!body.meeting_id) return alert('Meeting ID required');
+  const r = await fetch(API + '/api/start-bots', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(body)
+  });
+  const d = await r.json();
+  alert(d.ok ? 'Started: ' + d.task_id : d.detail || 'Failed');
+}
+
+async function terminate() {
+  const mid = document.getElementById('meetingId').value.trim();
+  if (!mid) return alert('Enter Meeting ID');
+  await fetch(API + '/api/terminate', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ meeting_id: mid })
+  });
+  alert('Terminate sent');
+}
+
+async function uploadSession() {
+  try {
+    const raw = document.getElementById('sessionJson').value.trim();
+    const storage_state = JSON.parse(raw);
+    const r = await fetch(API + '/api/session', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ storage_state })
+    });
     const d = await r.json();
-    $('launchMsg').textContent = r.ok ? 'Started' : (d.detail||'Failed');
-    if(r.ok) refresh();
-  }catch(e){$('launchMsg').textContent=e.message}
+    document.getElementById('sessionStatus').textContent = d.ok ? `Session locked (${d.cookies} cookies)` : 'Failed';
+  } catch(e) {
+    document.getElementById('sessionStatus').textContent = 'Invalid JSON';
+  }
 }
-async function killMeeting(meeting){
-  if(!confirm('Kill all bots for '+meeting+'?'))return;
-  try{
-    await fetch(API+'/api/terminate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({meeting_code:meeting})});
-    $('launchMsg').textContent='Killed '+meeting;
-    setTimeout(refresh,1000);
-  }catch(e){$('launchMsg').textContent=e.message}
+
+async function fly(act) {
+  const method = act === 'machines' ? 'GET' : 'POST';
+  document.getElementById('flyStatus').textContent = 'Loading...';
+  try {
+    const r = await fetch(API + '/api/fly/' + act, { method });
+    const data = await r.json();
+    document.getElementById('flyOut').textContent = JSON.stringify(data, null, 2);
+    if (data.showing !== undefined) {
+      document.getElementById('flyStatus').textContent =
+        `Showing: ${data.showing} | Running: ${data.running} | Stopped: ${data.stopped}`;
+    } else if (data.stopped !== undefined) {
+      document.getElementById('flyStatus').textContent = `Stopped: ${data.stopped} / ${data.checked}`;
+    } else if (data.started !== undefined) {
+      document.getElementById('flyStatus').textContent = `Started: ${data.started} / ${data.checked}`;
+    }
+  } catch(e) {
+    document.getElementById('flyStatus').textContent = 'Error';
+    document.getElementById('flyOut').textContent = e.message;
+  }
 }
-async function killAll(){
-  if(!confirm('Kill all meetings?'))return;
-  try{
-    await fetch(API+'/api/terminate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})});
-    $('launchMsg').textContent='Kill all sent';
-    setTimeout(refresh,1000);
-  }catch(e){$('launchMsg').textContent=e.message}
-}
-async function refresh(){try{const r=await fetch(API+'/status');if(!r.ok)throw 0;const d=await r.json();const total=Number(d.total_capacity)||0,free=Number(d.total_free_capacity)||0,active=Math.max(0,total-free),wc=Number(d.connected_workers_count)||0;const meetings=d.meetings||{};$('activeCapacity').textContent=active;$('totalCapacity').textContent=total;$('workers').textContent=wc;$('meetingCount').textContent=Object.keys(meetings).length;$('meetingCountLabel').textContent=Object.keys(meetings).length+' ACTIVE';const pct=total?Math.round(active/total*100):0;$('capacityPercent').textContent=pct+'%';$('capacityBar').style.width=pct+'%';$('connection').textContent='● Connected';$('connectionState').textContent='Online';$('workerState').textContent=wc+' Connected';$('systemMode').textContent=wc?'Operational':'Standby';$('lastRefresh').textContent=new Date().toLocaleTimeString();$('pauseState').textContent=d.pause_state?'Paused':'Running';if(d.session){$('loginStatus').textContent=d.session.logged_in?'Logged In':'No Session';$('loginStatus').className='badge '+(d.session.logged_in?'':'badge-warning');$('sessionMessage').textContent=d.session.message||'--'}allMeetings=meetings;renderMeetings();renderSchedules(d.schedules||{});if(d.recent_logs)renderLogs(d.recent_logs)}catch(e){$('connection').textContent='● Disconnected';$('connectionState').textContent='Offline'}}
-function renderLogs(logs){const p=$('logPanel');if(!logs||!logs.length){p.textContent='No logs';return}p.innerHTML=logs.map(l=>`<div class="log-line"><span class="muted">${escapeHTML(l.time||'')}</span> [${escapeHTML(l.meeting||'')}] ${escapeHTML(l.message||'')}</div>`).join('');p.scrollTop=p.scrollHeight}
-async function refreshLogs(){try{const d=await (await fetch(API+'/api/logs?limit=120')).json();renderLogs(d.logs||[])}catch(e){}}
-async function refreshApply(){try{const d=await (await fetch(API+'/api/session-apply-status')).json();const pct=Number(d.percent)||0;$('applyPercent').textContent=pct+'%';$('applyBar').style.width=pct+'%';$('applyDetail').textContent=d.total_workers?`${d.applied||0}/${d.total_workers} workers`:'No workers'}catch(e){}}
-async function saveBackup(){let data;const f=$('backupFile').files[0];try{const raw=f?await f.text():$('backupText').value.trim();if(!raw)throw Error('No data');data=JSON.parse(raw);if(!data.cookies)throw Error('No cookies');const r=await fetch(API+'/api/backup-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error('Fail');notify('Backup saved')}catch(e){notify(e.message,false)}}
-async function loadBackup(){if(!confirm('Restore backup?'))return;try{const r=await fetch(API+'/api/load-backup',{method:'POST'});if(!r.ok)throw Error('Fail');notify('Restored');refresh()}catch(e){notify(e.message,false)}}
-async function fetchSpaces(){
-  saveToken();
-  const token=$('hfToken').value.trim();
-  if(!token){$('hfStatus').textContent='Token daalo';return}
-  $('hfStatus').textContent='Fetching...';
-  try{
-    const r=await fetch(API+'/api/hf/list',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});
-    const d=await r.json();
-    hfSpaces=d.spaces||[];
-    $('hfCount').textContent=hfSpaces.length;
-    renderSpaces();
-    const lastOn = localStorage.getItem('hf-all-on')==='1';
-    document.querySelectorAll('#hfSpaceList input[type=checkbox]').forEach(c=>c.checked=lastOn);
-    $('hfAllToggle').checked=lastOn;
-    $('hfStatus').textContent=hfSpaces.length+' spaces';
-  }catch(e){$('hfStatus').textContent=e.message}
-}
-function renderSpaces(){const list=$('hfSpaceList');if(!hfSpaces.length){list.innerHTML='<div class="empty">None</div>';return}list.innerHTML=hfSpaces.map((sp,i)=>`<div class="space-row"><span style="word-break:break-all;flex:1">${escapeHTML(sp)}</span><label class="toggle"><input type="checkbox" data-idx="${i}" onchange="toggleOne(this)"><span class="slider"></span></label></div>`).join('')}
-async function toggleOne(el){const token=$('hfToken').value.trim();const sp=hfSpaces[el.dataset.idx];const on=el.checked;$('hfStatus').textContent=(on?'Enabling ':'Disabling ')+sp.split('/').pop();try{await fetch(API+'/api/hf/'+(on?'enable':'disable'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,spaces:sp})});$('hfStatus').textContent=sp.split('/').pop()+' '+(on?'ON':'OFF')}catch(e){$('hfStatus').textContent=e.message;el.checked=!on}}
-async function pushToAll(){
-  const token=$('hfToken').value.trim();
-  if(!token||!hfSpaces.length){$('hfStatus').textContent='Fetch first';return}
-  if(!confirm('Push worker to all '+hfSpaces.length+' spaces?'))return;
-  $('hfStatus').textContent='Pushing...';
-  try{
-    const r=await fetch(API+'/api/hf/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,spaces:hfSpaces.join(',')})});
-    const d=await r.json();
-    $('hfStatus').textContent=d.message||'Done';
-  }catch(e){$('hfStatus').textContent=e.message}
-}
-async function makePrivate(){
-  const token=$('hfToken').value.trim();
-  if(!token||!hfSpaces.length){$('hfStatus').textContent='Fetch first';return}
-  if(!confirm('Make all spaces private?'))return;
-  $('hfStatus').textContent='Making private...';
-  try{
-    const r=await fetch(API+'/api/hf/private',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,spaces:hfSpaces.join(',')})});
-    const d=await r.json();
-    $('hfStatus').textContent=d.message||'Done';
-  }catch(e){$('hfStatus').textContent=e.message}
-}
-async function hfBulk(on){
-  saveToken();
-  const token=$('hfToken').value.trim();
-  if(!token){$('hfStatus').textContent='Token daalo';$('hfAllToggle').checked=!on;return}
-  if(!hfSpaces.length){ await fetchSpaces(); }
-  if(!hfSpaces.length){$('hfStatus').textContent='No spaces';$('hfAllToggle').checked=!on;return}
-  localStorage.setItem('hf-all-on', on?'1':'0');
-  $('hfStatus').textContent=(on?'Enabling':'Disabling')+' '+hfSpaces.length+' spaces...';
-  document.querySelectorAll('#hfSpaceList input[type=checkbox]').forEach(c=>c.checked=on);
-  try{
-    const r = await fetch(API+'/api/hf/'+(on?'enable':'disable'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,spaces:hfSpaces.join(',')})});
-    const d = await r.json();
-    $('hfStatus').textContent = on ? 'All ON ✓' : 'All OFF ✓';
-  }catch(e){$('hfStatus').textContent=e.message;$('hfAllToggle').checked=!on}
-}
-refresh();refreshApply();refreshLogs();
-setInterval(refresh,8000);setInterval(refreshApply,3000);setInterval(refreshLogs,5000);
+
+refresh();
+refreshLogs();
+setInterval(refresh, 8000);
+setInterval(refreshLogs, 5000);
 </script>
 </body>
 </html>
